@@ -1,5 +1,6 @@
 using System;
 using CleanShop.Application.Abstractions;
+using CleanShop.Application.Abstractions.Auth;
 using CleanShop.Infrastructure.Persistence;
 using CleanShop.Infrastructure.Persistence.Repositories;
 
@@ -9,6 +10,10 @@ public class UnitOfWork : IUnitOfWork
 {
     private readonly AppDbContext _context;
     private IProductRepository? _productRepository;
+    private IRefreshTokenRepository? _refreshTokenRepository;
+    private IRolRepository? _rolRepository;
+    private IUserMemberRepository? _userMemberRepository;
+    IUserMemberRolRepository? _userMemberRolRepository;
     public UnitOfWork(AppDbContext context)
     {
         _context = context;
@@ -42,4 +47,8 @@ public class UnitOfWork : IUnitOfWork
     //     }
     // }
     public IProductRepository Products => _productRepository ??= new ProductRepository(_context);
+    public IRefreshTokenRepository RefreshTokens => _refreshTokenRepository ??= new RefreshTokenRepository(_context);
+    public IRolRepository Rols => _rolRepository ??= new RolRepository(_context);
+    public IUserMemberRepository UserMembers => _userMemberRepository ??= new UserMemberRepository(_context);
+    public IUserMemberRolRepository UserMemberRols => _userMemberRolRepository ??= new UserRolRepository(_context);
 }
